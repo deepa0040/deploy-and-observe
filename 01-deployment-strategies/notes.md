@@ -26,6 +26,18 @@ Note: We use Recreate when we have limited infrastructure, for example a single 
 - **Cost:** Low. You only need a little surge headroom.
 - **Rollback:** Slow, because you have to roll the batches back, and during the process old and new versions serve traffic together. That makes **backward-compatible APIs and DB schemas** essential. Kubernetes supports `kubectl rollout undo`, but it's still gradual.
 
+```
+I would use Rolling Deployment when I need to deploy a new application version in production without taking the entire application offline.
+
+For example, suppose my application is running on four EC2 instances behind an Application Load Balancer. Instead of stopping all four instances, I would update them one by one or in small batches.
+
+After updating each instance, I would perform health checks to ensure the new version is working correctly before proceeding with the next batch.
+
+The remaining healthy instances would continue serving customer requests during deployment.
+
+I can implement a similar approach in ECS using rolling service deployments and in Kubernetes using the RollingUpdate strategy with maxSurge and maxUnavailable.
+```
+
 ### 3. Blue/Green
 - **How it works:** Run two full environments. Blue is live, and you deploy and test on Green, then switch the load balancer or DNS.
 - **When and why:** Choose it when you need near-instant rollback and a full pre-production smoke test against production-like infra. It suits regulated or revenue-critical systems and big-bang releases.

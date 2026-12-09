@@ -8,6 +8,44 @@ In recreate deployment, we stop all existing application instances before deploy
 The **main disadvantage is downtime during deployment**, so I generally wouldn't prefer it for business-critical production applications.
 
 
+# Recreate Deployment – When to Choose and When to Avoid
+
+### When should you choose Recreate Deployment?
+
+- **Downtime is acceptable:** The application can tolerate temporary unavailability during deployment.
+- **Complete application shutdown is required:** The application needs to stop fully before a new version can start.
+- **Single-instance applications:** There is only one application instance, so updating it in place is straightforward.
+- **Incompatible application versions:** Old and new versions cannot safely run simultaneously.
+- **Major runtime or dependency upgrades:** Changes such as Java 11 to Java 21 may require a complete application restart.
+- **Development and testing environments:** Availability is less critical than in production.
+- **Scheduled maintenance windows:** Deployment can happen during planned downtime.
+- **Simpler deployment process:** You want a straightforward deployment without managing multiple application versions simultaneously.
+
+### When should you avoid Recreate Deployment?
+
+- **Production requires high availability:** Users should continue accessing the application during deployment.
+- **Zero or minimal downtime is required:** Recreate makes the application temporarily unavailable.
+- **Multiple instances behind an ALB:** Stopping all instances together removes all healthy application targets.
+- **Business-critical applications:** Downtime can affect transactions, revenue or business operations.
+- **High-traffic applications:** Even a short outage can affect many users.
+- **Continuous service is required:** Applications such as payment services, ecommerce platforms and APIs should remain available.
+- **Rollback must be fast:** Recreate may require restoring the previous version and restarting the application, increasing recovery time.
+
+### Quick comparison
+
+| Choose Recreate                   | Avoid Recreate                                          |
+| --------------------------------- | ------------------------------------------------------- |
+| Downtime is acceptable            | High availability is required                           |
+| Single-instance application       | Multiple instances serving production traffic           |
+| Complete shutdown required        | Continuous service required                             |
+| Incompatible application versions | Old and new versions can run simultaneously             |
+| Development/testing               | Business-critical production                            |
+| Planned maintenance window        | Frequent deployments with minimal downtime requirements |
+
+**Interview takeaway:**
+
+"I choose recreate when downtime is acceptable, when the application requires a complete shutdown, or when old and new versions cannot run together. I avoid it for highly available production applications because all application instances may become unavailable during deployment. In those situations, I prefer rolling or blue-green deployment."
+
 # Recreate Deployment – Real-world examples
 
 - **Runtime upgrade:** Upgrading Java 11 to Java 21 when old and new runtimes cannot coexist safely.
@@ -25,9 +63,7 @@ The **main disadvantage is downtime during deployment**, so I generally wouldn't
 **Main disadvantage:** Application downtime during deployment.
 
 
-# Reasons for choosing recreate deployment
 
-Recreate is a deployment strategy that can be used repeatedly whenever you release a new application version.
 
 ### Let's understand with a production example
 
